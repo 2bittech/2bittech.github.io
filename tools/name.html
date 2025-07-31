@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Name Generator - Akshat Nigam</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/name-generator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-circle-half-stroke toggle-icon"></i>
+    </button>
+
+    <div class="name-generator-hero">
+        <div class="name-generator-content">
+            <h1>Threat Name Generator</h1>
+            <h3>Generate names based on existing malware/vulnerability/threat-actor names using a <a
+                    href="http://en.wikipedia.org/wiki/Markov_chain" target="_blank">Markov chain</a></h3>
+
+            <div class="loading-message" id="loadingMessage">Loading dictionary...</div>
+
+            <div id="generatedName" class="generated-name" style="display: none;">
+                <span id="nameText">Click generate to create a name</span>
+                <div class="tooltip">Click to copy</div>
+            </div>
+
+            <button id="generateBtn" class="generate-button" disabled>
+                <i class="fas fa-dice"></i> Generate New Name
+            </button>
+
+            <div style="margin-top: 2rem;">
+                <a href="../links.html" style="color: #9ca3af; font-size: 0.9rem;">
+                    <i class="fas fa-arrow-left"></i> Back to Tools
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-bar">
+        <nav class="social-links">
+            <a href="https://www.linkedin.com/in/akshatnigam" target="_blank" rel="noopener">
+                <i class="fab fa-linkedin link-icon"></i>LinkedIn
+            </a>
+            <a href="../blog.html">
+                <i class="fas fa-blog link-icon"></i>Blog
+            </a>
+            <a href="https://github.com/2bittech" target="_blank" rel="noopener">
+                <i class="fab fa-github link-icon"></i>GitHub
+            </a>
+            <a href="../links.html">
+                <i class="fas fa-link link-icon"></i>Links
+            </a>
+            <a href="https://infosec.exchange/@akshat" target="_blank" rel="noopener">
+                <i class="fab fa-mastodon link-icon"></i>Mastodon
+            </a>
+        </nav>
+        <div class="copyright">
+            <p>&copy; 2025 Akshat Nigam. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/foswig.min.js"></script>
+    <script src="../assets/js/threat-dictionary.js"></script>
+    <script>
+        let markovChain = null;
+        let isLoaded = false;
+
+        // Initialize the generator with embedded dictionary
+        function initializeGenerator() {
+            try {
+                // Create and populate the Markov chain with embedded dictionary
+                markovChain = new foswig.MarkovChain(3);
+                markovChain.addWordsToChain(THREAT_DICTIONARY);
+
+                isLoaded = true;
+                document.getElementById('loadingMessage').style.display = 'none';
+                document.getElementById('generateBtn').disabled = false;
+                document.getElementById('generateBtn').innerHTML = '<i class="fas fa-dice"></i> Generate New Name';
+
+                // Generate initial name
+                generateName();
+            } catch (error) {
+                console.error('Failed to initialize generator:', error);
+                document.getElementById('loadingMessage').textContent = 'Failed to initialize generator. Please refresh the page.';
+                document.getElementById('loadingMessage').style.color = '#ef4444';
+            }
+        }
+
+        // Generate a new name
+        function generateName() {
+            if (isLoaded && markovChain) {
+                try {
+                    const generatedName = markovChain.generateWord(5, 12, false);
+                    const nameElement = document.getElementById('nameText');
+                    const containerElement = document.getElementById('generatedName');
+
+                    nameElement.textContent = generatedName;
+                    containerElement.style.display = 'block';
+                    containerElement.classList.remove('copied');
+                } catch (error) {
+                    console.error('Failed to generate name:', error);
+                    document.getElementById('nameText').textContent = 'Error generating name';
+                }
+            }
+        }
+
+        // Copy to clipboard functionality
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "absolute";
+                textArea.style.opacity = "0";
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                return Promise.resolve();
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize the generator
+            initializeGenerator();
+
+            // Generate button click
+            document.getElementById('generateBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                generateName();
+            });
+
+            // Copy functionality for generated name
+            document.getElementById('generatedName').addEventListener('click', function () {
+                const nameText = document.getElementById('nameText').textContent;
+                const container = this;
+
+                copyToClipboard(nameText).then(() => {
+                    container.classList.add('copied');
+                    setTimeout(() => {
+                        container.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

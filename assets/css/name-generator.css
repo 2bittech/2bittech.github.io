@@ -1,0 +1,151 @@
+/* Name Generator specific styles */
+.name-generator-hero {
+    background-image: url("../../public/img/mountain_image.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.name-generator-content {
+    align-items: center;
+    background-color: rgba(0, 0, 0, .4);
+    color: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: auto;
+    padding: 3rem 2rem;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+}
+
+.name-generator-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #f7f7f7;
+}
+
+.name-generator-content h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.name-generator-content a {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.name-generator-content a:hover {
+    color: #93c5fd;
+}
+
+.generated-name {
+    background-color: rgba(37, 99, 235, 0.2);
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+    color: #f7f7f7;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 2rem 0;
+    padding: 1rem 2rem;
+    text-align: center;
+    cursor: copy;
+    transition: all 0.3s ease;
+    position: relative;
+    min-width: 200px;
+}
+
+.generated-name:hover {
+    background-color: rgba(37, 99, 235, 0.3);
+    transform: translateY(-2px);
+}
+
+.generated-name.copied {
+    background-color: rgba(34, 197, 94, 0.3);
+    border-color: #22c55e;
+}
+
+.generate-button {
+    background: transparent;
+    border: 2px solid #f7f7f7;
+    color: #f7f7f7;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.generate-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.loading-message {
+    color: #9ca3af;
+    font-style: italic;
+    margin: 1rem 0;
+}
+
+/* Tooltip styles */
+.tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.generated-name:hover .tooltip {
+    opacity: 1;
+}
+
+/* Dark mode adjustments */
+body.dark-mode .name-generator-content {
+    background-color: rgba(0, 0, 0, .5);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .name-generator-content {
+        padding: 2rem 1rem;
+        margin: 1rem;
+    }
+    
+    .name-generator-content h1 {
+        font-size: 2rem;
+    }
+    
+    .name-generator-content h3 {
+        font-size: 1rem;
+    }
+    
+    .generated-name {
+        font-size: 1.2rem;
+        padding: 0.75rem 1.5rem;
+    }
+}

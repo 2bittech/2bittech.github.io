@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Beautifier - Akshat Nigam</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .tool-content {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .tool-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #1d4ed8;
+        }
+        
+        .json-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .json-panel {
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            background: #374151;
+            color: #f9fafb;
+            padding: 1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+        
+        .json-textarea {
+            width: 100%;
+            height: 400px;
+            border: none;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            resize: vertical;
+            background: #ffffff;
+            color: #1f2937;
+        }
+        
+        .json-textarea:focus {
+            outline: none;
+        }
+        
+        .json-output {
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #ffffff;
+            color: #1f2937;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .control-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .control-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .control-btn.secondary {
+            background: #6b7280;
+        }
+        
+        .control-btn.secondary:hover {
+            background: #4b5563;
+        }
+        
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #16a34a;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .indent-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .indent-label {
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .indent-select {
+            padding: 0.5rem;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            background: white;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Dark mode styles */
+        body.dark-mode .tool-title {
+            color: #f9fafb;
+        }
+        
+        body.dark-mode .tool-subtitle {
+            color: #9ca3af;
+        }
+        
+        body.dark-mode .json-panel {
+            background: #374151;
+            border-color: #4b5563;
+        }
+        
+        body.dark-mode .json-textarea,
+        body.dark-mode .json-output {
+            background: #1f2937;
+            color: #f9fafb;
+        }
+        
+        body.dark-mode .indent-label {
+            color: #d1d5db;
+        }
+        
+        body.dark-mode .indent-select {
+            background: #374151;
+            border-color: #4b5563;
+            color: #f9fafb;
+        }
+        
+        body.dark-mode .error-message {
+            background: #7f1d1d;
+            border-color: #dc2626;
+            color: #fca5a5;
+        }
+        
+        body.dark-mode .success-message {
+            background: #14532d;
+            border-color: #16a34a;
+            color: #86efac;
+        }
+        
+        body.dark-mode .panel-header {
+            background: #1f2937;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .json-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-content {
+                padding: 2rem 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 200px;
+                justify-content: center;
+            }
+            
+            .indent-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-circle-half-stroke toggle-icon"></i>
+    </button>
+
+    <div class="tool-content">
+        <a href="../links.html" class="back-link">← Back to Links</a>
+        
+        <div class="tool-header">
+            <h1 class="tool-title">JSON Beautifier</h1>
+            <p class="tool-subtitle">Format, validate, and prettify your JSON data</p>
+        </div>
+        
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+        
+        <div class="indent-controls">
+            <label class="indent-label" for="indentSelect">Indentation:</label>
+            <select id="indentSelect" class="indent-select">
+                <option value="2">2 spaces</option>
+                <option value="4" selected>4 spaces</option>
+                <option value="tab">Tab</option>
+            </select>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="beautifyBtn">
+                <i class="fas fa-magic"></i> Beautify JSON
+            </button>
+            <button class="control-btn secondary" id="minifyBtn">
+                <i class="fas fa-compress"></i> Minify JSON
+            </button>
+            <button class="control-btn secondary" id="validateBtn">
+                <i class="fas fa-check-circle"></i> Validate Only
+            </button>
+            <button class="control-btn secondary" id="clearBtn">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+        </div>
+        
+        <div class="json-container">
+            <div class="json-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fas fa-edit"></i>
+                        Input JSON
+                    </div>
+                </div>
+                <textarea 
+                    id="jsonInput" 
+                    class="json-textarea" 
+                    placeholder="Paste your JSON here..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+            
+            <div class="json-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fas fa-code"></i>
+                        Formatted Output
+                    </div>
+                    <button class="copy-btn" id="copyBtn">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <div id="jsonOutput" class="json-output">Formatted JSON will appear here...</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-bar">
+        <nav class="social-links">
+            <a href="https://www.linkedin.com/in/akshatnigam" target="_blank" rel="noopener">
+                <i class="fab fa-linkedin link-icon"></i>LinkedIn
+            </a>
+            <a href="../blog.html">
+                <i class="fas fa-blog link-icon"></i>Blog
+            </a>
+            <a href="https://github.com/2bittech" target="_blank" rel="noopener">
+                <i class="fab fa-github link-icon"></i>GitHub
+            </a>
+            <a href="../links.html">
+                <i class="fas fa-link link-icon"></i>Links
+            </a>
+            <a href="https://infosec.exchange/@akshat" target="_blank" rel="noopener">
+                <i class="fab fa-mastodon link-icon"></i>Mastodon
+            </a>
+        </nav>
+        <div class="copyright">
+            <p>&copy; 2025 Akshat Nigam. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+    <script>
+        // DOM elements
+        const jsonInput = document.getElementById('jsonInput');
+        const jsonOutput = document.getElementById('jsonOutput');
+        const beautifyBtn = document.getElementById('beautifyBtn');
+        const minifyBtn = document.getElementById('minifyBtn');
+        const validateBtn = document.getElementById('validateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const indentSelect = document.getElementById('indentSelect');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        // Utility functions
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        function getIndentation() {
+            const value = indentSelect.value;
+            return value === 'tab' ? '\t' : parseInt(value);
+        }
+
+        function parseAndValidateJSON(jsonString) {
+            try {
+                const parsed = JSON.parse(jsonString);
+                return { success: true, data: parsed };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Main functions
+        function beautifyJSON() {
+            const input = jsonInput.value.trim();
+            
+            if (!input) {
+                showError('Please enter some JSON to beautify.');
+                return;
+            }
+
+            const result = parseAndValidateJSON(input);
+            
+            if (!result.success) {
+                showError(`Invalid JSON: ${result.error}`);
+                return;
+            }
+
+            try {
+                const formatted = JSON.stringify(result.data, null, getIndentation());
+                jsonOutput.textContent = formatted;
+                showSuccess('JSON successfully beautified!');
+            } catch (error) {
+                showError(`Error formatting JSON: ${error.message}`);
+            }
+        }
+
+        function minifyJSON() {
+            const input = jsonInput.value.trim();
+            
+            if (!input) {
+                showError('Please enter some JSON to minify.');
+                return;
+            }
+
+            const result = parseAndValidateJSON(input);
+            
+            if (!result.success) {
+                showError(`Invalid JSON: ${result.error}`);
+                return;
+            }
+
+            try {
+                const minified = JSON.stringify(result.data);
+                jsonOutput.textContent = minified;
+                showSuccess('JSON successfully minified!');
+            } catch (error) {
+                showError(`Error minifying JSON: ${error.message}`);
+            }
+        }
+
+        function validateJSON() {
+            const input = jsonInput.value.trim();
+            
+            if (!input) {
+                showError('Please enter some JSON to validate.');
+                return;
+            }
+
+            const result = parseAndValidateJSON(input);
+            
+            if (result.success) {
+                showSuccess('✓ Valid JSON! No syntax errors found.');
+                jsonOutput.textContent = 'JSON is valid and properly formatted.';
+            } else {
+                showError(`Invalid JSON: ${result.error}`);
+                jsonOutput.textContent = 'Please fix the JSON syntax errors above.';
+            }
+        }
+
+        function clearAll() {
+            jsonInput.value = '';
+            jsonOutput.textContent = 'Formatted JSON will appear here...';
+            hideMessages();
+        }
+
+        function copyToClipboard() {
+            const outputText = jsonOutput.textContent;
+            
+            if (!outputText || outputText === 'Formatted JSON will appear here...' || outputText === 'Please fix the JSON syntax errors above.' || outputText === 'JSON is valid and properly formatted.') {
+                showError('No formatted JSON to copy.');
+                return;
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(outputText).then(() => {
+                    copyBtn.classList.add('copied');
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.classList.remove('copied');
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    }, 2000);
+                }).catch(err => {
+                    showError('Failed to copy to clipboard.');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = outputText;
+                textArea.style.position = 'absolute';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtn.classList.add('copied');
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.classList.remove('copied');
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    }, 2000);
+                } catch (err) {
+                    showError('Failed to copy to clipboard.');
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // Event listeners
+        beautifyBtn.addEventListener('click', beautifyJSON);
+        minifyBtn.addEventListener('click', minifyJSON);
+        validateBtn.addEventListener('click', validateJSON);
+        clearBtn.addEventListener('click', clearAll);
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        // Auto-format on input (with debounce)
+        let debounceTimer;
+        jsonInput.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                if (jsonInput.value.trim()) {
+                    hideMessages();
+                }
+            }, 500);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case 'Enter':
+                        e.preventDefault();
+                        beautifyJSON();
+                        break;
+                    case 'k':
+                        e.preventDefault();
+                        clearAll();
+                        break;
+                }
+            }
+        });
+
+        // Sample JSON for demonstration
+        const sampleJSON = `{"name":"John Doe","age":30,"city":"New York","hobbies":["reading","swimming","coding"],"address":{"street":"123 Main St","zipcode":"10001"},"active":true}`;
+        
+        // Load sample on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            jsonInput.value = sampleJSON;
+            beautifyJSON();
+        });
+    </script>
+</body>
+</html>
