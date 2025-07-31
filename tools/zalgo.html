@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zalgo Text Generator - Akshat Nigam</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .tool-content {
+            flex: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .tool-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #1d4ed8;
+        }
+        
+        .zalgo-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .zalgo-output {
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 2rem;
+            min-height: 400px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            overflow-wrap: break-word;
+        }
+        
+        .zalgo-controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: border-color 0.3s ease;
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        
+        /* Dark mode styles */
+        body.dark-mode .tool-title {
+            color: #f9fafb;
+        }
+        
+        body.dark-mode .tool-subtitle {
+            color: #9ca3af;
+        }
+        
+        body.dark-mode .zalgo-output,
+        body.dark-mode .zalgo-controls {
+            background: #374151;
+            border-color: #4b5563;
+        }
+        
+        body.dark-mode .zalgo-output {
+            color: #f9fafb;
+        }
+        
+        body.dark-mode label {
+            color: #d1d5db;
+        }
+        
+        body.dark-mode textarea {
+            background: #1f2937;
+            border-color: #4b5563;
+            color: #f9fafb;
+        }
+        
+        body.dark-mode textarea:focus {
+            border-color: #60a5fa;
+        }
+        
+        @media (max-width: 768px) {
+            .zalgo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-circle-half-stroke toggle-icon"></i>
+    </button>
+
+    <div class="tool-content">
+        <a href="../links.html" class="back-link">← Back to Links</a>
+        
+        <div class="tool-header">
+            <h1 class="tool-title">Zalgo Text Generator</h1>
+            <p class="tool-subtitle">Zalgo. He comes!</p>
+        </div>
+        
+        <div class="zalgo-container">
+            <div class="zalgo-output" id="lulz_container">
+                <p id="lulz"></p>
+            </div>
+            
+            <div class="zalgo-controls">
+                <div class="input-group">
+                    <label for="zalgo_txt">Enter your text:</label>
+                    <textarea id="zalgo_txt" rows="6">To invoke the hive-mind representing chaos.
+Invoking the feeling of chaos.
+With out order.
+The Nezperdian hive-mind of chaos. Zalgo.	
+He who Waits Behind The Wall.
+ZALGO!</textarea>
+                </div>
+                
+                <button class="btn" onclick="zalgo_textarea('zalgo_txt');">HE COMES</button>
+                
+                <div class="checkbox-group">
+                    <label>Direction:</label>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="zalgo_opt_up" checked>
+                        <label for="zalgo_opt_up">Going up</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="zalgo_opt_mid" checked>
+                        <label for="zalgo_opt_mid">The middle</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="zalgo_opt_down" checked>
+                        <label for="zalgo_opt_down">Going down</label>
+                    </div>
+                </div>
+                
+                <div class="radio-group">
+                    <label>Intensity:</label>
+                    <div class="radio-item">
+                        <input type="radio" id="zalgo_opt_mini" name="optval">
+                        <label for="zalgo_opt_mini">Mini</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="zalgo_opt_normal" name="optval" checked>
+                        <label for="zalgo_opt_normal">Normal</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="zalgo_opt_maxi" name="optval">
+                        <label for="zalgo_opt_maxi">Maxi</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-bar">
+        <nav class="social-links">
+            <a href="https://www.linkedin.com/in/akshatnigam" target="_blank" rel="noopener">
+                <i class="fab fa-linkedin link-icon"></i>LinkedIn
+            </a>
+            <a href="../blog.html">
+                <i class="fas fa-blog link-icon"></i>Blog
+            </a>
+            <a href="https://github.com/2bittech" target="_blank" rel="noopener">
+                <i class="fab fa-github link-icon"></i>GitHub
+            </a>
+            <a href="../links.html">
+                <i class="fas fa-link link-icon"></i>Links
+            </a>
+            <a href="https://infosec.exchange/@akshat" target="_blank" rel="noopener">
+                <i class="fab fa-mastodon link-icon"></i>Mastodon
+            </a>
+        </nav>
+        <div class="copyright">
+            <p>&copy; 2025 Akshat Nigam. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Zalgo character sets
+        var zalgo_up = [
+            '\u030d', '\u030e', '\u0304', '\u0305', '\u033f', '\u0311', '\u0306', '\u0310',
+            '\u0352', '\u0357', '\u0351', '\u0307', '\u0308', '\u030a', '\u0342', '\u0343',
+            '\u0344', '\u034a', '\u034b', '\u034c', '\u0303', '\u0302', '\u030c', '\u0350',
+            '\u0300', '\u0301', '\u030b', '\u030f', '\u0312', '\u0313', '\u0314', '\u033d',
+            '\u0309', '\u0363', '\u0364', '\u0365', '\u0366', '\u0367', '\u0368', '\u0369',
+            '\u036a', '\u036b', '\u036c', '\u036d', '\u036e', '\u036f', '\u033e', '\u035b',
+            '\u0346', '\u031a'
+        ];
+
+        var zalgo_down = [
+            '\u0316', '\u0317', '\u0318', '\u0319', '\u031c', '\u031d', '\u031e', '\u031f',
+            '\u0320', '\u0324', '\u0325', '\u0326', '\u0329', '\u032a', '\u032b', '\u032c',
+            '\u032d', '\u032e', '\u032f', '\u0330', '\u0331', '\u0332', '\u0333', '\u0339',
+            '\u033a', '\u033b', '\u033c', '\u0345', '\u0347', '\u0348', '\u0349', '\u034d',
+            '\u034e', '\u0353', '\u0354', '\u0355', '\u0356', '\u0359', '\u035a', '\u0323'
+        ];
+        
+        var zalgo_mid = [
+            '\u0315', '\u031b', '\u0340', '\u0341', '\u0358', '\u0321', '\u0322', '\u0327',
+            '\u0328', '\u0334', '\u0335', '\u0336', '\u034f', '\u035c', '\u035d', '\u035e',
+            '\u035f', '\u0360', '\u0362', '\u0338', '\u0337', '\u0361', '\u0489'
+        ];
+        
+        function rand(max) {
+            return Math.floor(Math.random() * max);
+        }
+
+        function rand_zalgo(array) {
+            var ind = Math.floor(Math.random() * array.length);
+            return array[ind];
+        }
+        
+        function is_zalgo_char(c) {
+            var i;
+            for(i=0; i<zalgo_up.length; i++)
+                if(c == zalgo_up[i])
+                    return true;
+            for(i=0; i<zalgo_down.length; i++)
+                if(c == zalgo_down[i])
+                    return true;
+            for(i=0; i<zalgo_mid.length; i++)
+                if(c == zalgo_mid[i])
+                    return true;
+            return false;
+        }
+        
+        function zalgo_textarea(id) {
+            var p = document.getElementById(id);
+            var txt = p.value;
+            var newtxt = '';
+                
+            for(var i=0; i<txt.length; i++) {
+                if(is_zalgo_char(txt.substr(i, 1)))
+                    continue;
+                
+                var num_up;
+                var num_mid;
+                var num_down;
+                
+                newtxt += txt.substr(i, 1);
+
+                if(document.getElementById('zalgo_opt_mini').checked) {
+                    num_up = rand(8);
+                    num_mid = rand(2);
+                    num_down = rand(8);
+                }
+                else if(document.getElementById('zalgo_opt_normal').checked) {
+                    num_up = rand(16) / 2 + 1;
+                    num_mid = rand(6) / 2;
+                    num_down = rand(16) / 2 + 1;
+                }
+                else {
+                    num_up = rand(64) / 4 + 3;
+                    num_mid = rand(16) / 4 + 1;
+                    num_down = rand(64) / 4 + 3;
+                }
+                
+                if(document.getElementById('zalgo_opt_up').checked)
+                    for(var j=0; j<num_up; j++)
+                        newtxt += rand_zalgo(zalgo_up);
+                if(document.getElementById('zalgo_opt_mid').checked)
+                    for(var j=0; j<num_mid; j++)
+                        newtxt += rand_zalgo(zalgo_mid);
+                if(document.getElementById('zalgo_opt_down').checked)
+                    for(var j=0; j<num_down; j++)
+                        newtxt += rand_zalgo(zalgo_down);
+            }
+
+            var container = document.getElementById('lulz_container');
+            while(container.childNodes.length)
+                container.removeChild(container.childNodes[0]);
+
+            var lines = newtxt.split("\n");
+            for(var i=0; i<lines.length; i++) {
+                var n = document.createElement('div');
+                n.innerHTML = lines[i];
+                container.appendChild(n);
+            }
+        }
+
+        // Generate initial zalgo text when page loads
+        window.onload = function() {
+            zalgo_textarea('zalgo_txt');
+        };
+    </script>
+</body>
+</html>

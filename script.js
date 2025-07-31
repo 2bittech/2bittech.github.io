@@ -4,9 +4,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const toggleIcon = document.querySelector('.toggle-icon');
     const body = document.body;
     
-    // Check for saved dark mode preference or default to light mode
+    // Check for saved preference, then browser preference, then default to light
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (savedTheme === null && prefersDark)) {
         body.classList.add('dark-mode');
     }
     
