@@ -147,7 +147,7 @@ body {
 
 /* Dark mode styles */
 body.dark-mode {
-    background: linear-gradient(to top, #111827 0%, #1f2937 50%, #374151 100%);
+    background: #1f2937;
     color: #f9fafb;
     min-height: 100vh;
 }
@@ -182,7 +182,7 @@ body.dark-mode .dark-mode-toggle:hover {
 
 body.dark-mode .bottom-bar {
     background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
-    border-top-color: #374151;
+    border-top-color: #4b5563;
 }
 
 body.dark-mode .copyright p {
