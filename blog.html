@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,29 +8,36 @@
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
         .page-content {
+            flex: 1;
             max-width: 800px;
             margin: 0 auto;
             padding: 3rem 2rem;
         }
-        
+
         .page-header {
             text-align: center;
             margin-bottom: 3rem;
         }
-        
+
         .page-title {
             font-size: 2.5rem;
             font-weight: 600;
             color: #1f2937;
             margin-bottom: 1rem;
         }
-        
+
         .page-subtitle {
             font-size: 1.1rem;
             color: #6b7280;
         }
-        
+
         .back-link {
             display: inline-block;
             color: #2563eb;
@@ -38,11 +46,11 @@
             margin-bottom: 2rem;
             transition: color 0.3s ease;
         }
-        
+
         .back-link:hover {
             color: #1d4ed8;
         }
-        
+
         .placeholder-content {
             background: #f8fafc;
             border: 2px dashed #d1d5db;
@@ -53,15 +61,20 @@
         }
     </style>
 </head>
+
 <body>
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon">🌙</span>
+    </button>
+
     <div class="page-content">
         <a href="/" class="back-link">← Back to Home</a>
-        
+
         <div class="page-header">
             <h1 class="page-title">Blog</h1>
             <p class="page-subtitle">Thoughts, ideas, and musings</p>
         </div>
-        
+
         <div class="placeholder-content">
             <h2>Coming Soon</h2>
             <p>This blog section is currently under construction. Check back soon for updates!</p>
@@ -76,6 +89,12 @@
             <a href="/links">Links</a>
             <a href="https://mastodon.social/@akshatnigam" target="_blank" rel="noopener">Mastodon</a>
         </nav>
+        <div class="copyright">
+            <p>&copy; 2025 Akshat Nigam. All rights reserved.</p>
+        </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
